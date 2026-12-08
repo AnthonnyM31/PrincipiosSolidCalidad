@@ -28,23 +28,34 @@ comportamiento funcional.
 
 | Comprobación | Resultado (PASS / FAIL) |
 |--------------|-------------------------|
-| Compilación y ejecución | |
-| Ocho pruebas de regresión originales | |
-| Descuento VIP del 20 % | |
-| Pago inmediato y diferido | |
-| Generación de facturas y notificaciones | |
-| Funcionamiento con un repositorio alternativo | |
+| Compilación y ejecución | PASS |
+| Ocho pruebas de regresión originales | PASS |
+| Descuento VIP del 20 % | PASS |
+| Pago inmediato y diferido | PASS |
+| Generación de facturas y notificaciones | PASS |
+| Funcionamiento con un repositorio alternativo | PASS |
+
+Evidencia reproducible:
+
+- `java -cp out Main` produce la misma salida que el proyecto original.
+- `test/OrderManagementTest.java` conserva las ocho comprobaciones originales con sus mismos resultados esperados. Solo se adaptó la creación de objetos a los nuevos constructores. Resultado: `Passed: 8`.
+- `test/SolidScenariosTest.java` reúne los escenarios adicionales de cada principio: descuento VIP de 10000 a 8000 centavos, contrato de ambas modalidades de pago, formato exacto de las facturas, mensaje de confirmación por correo y el mismo flujo ejecutado con `MemoryOrderRepository` y con `ListOrderRepository`, incluido el resultado nulo ante un pedido inexistente. Resultado: `Passed: 27`.
 
 ## 5. Conclusión grupal
 
-Explica brevemente cuál fue la mejora de diseño más significativa
-del proyecto y por qué.
-
-Máximo 100 palabras.
+La mejora más significativa fue aplicar DIP sobre OrderService. Antes, la clase creaba internamente el repositorio, la calculadora y el envío de correo, lo que la ataba a detalles concretos. Al recibir abstracciones por constructor, el procesamiento quedó desacoplado del almacenamiento: comprobamos que funciona igual con MemoryOrderRepository y con ListOrderRepository sin cambiar su lógica. Además, esta inyección permitió probar cada parte por separado y reforzó los demás principios, porque las políticas de descuento, los pagos y las notificaciones también se integran desde el exterior.
 
 ## 6. Instrucciones de ejecución
 
 Consultar el archivo GUIA_EJECUCION.md.
 
-Si la refactorización requiere cambios en los comandos de
-compilación o ejecución, actualizar dicho archivo.
+Resumen de comandos desde la raíz del proyecto:
+
+```sh
+mkdir out
+javac -d out -sourcepath src src/Main.java
+java -cp out Main
+javac -cp out -d out -sourcepath src test/OrderManagementTest.java test/SolidScenariosTest.java
+java -cp out OrderManagementTest
+java -cp out SolidScenariosTest
+```
