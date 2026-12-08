@@ -18,7 +18,7 @@ comportamiento funcional.
 
 | Principio | Violación identificada | Solución implementada | Beneficio obtenido |
 |-----------|------------------------|-----------------------|--------------------|
-| SRP       |                        |                       |                    |
+| SRP       | OrderService procesaba el pedido, armaba el texto de la factura y enviaba la notificación por correo. Tenía tres razones distintas para cambiar en una sola clase. | Se creó InvoiceGenerator, encargada solo del texto de la factura, y OrderConfirmationNotifier, encargada solo del mensaje de confirmación. OrderService quedó como coordinador del flujo: calcular, cobrar, guardar, facturar y notificar. | Cada clase tiene una sola razón de cambio. Cambiar el formato de la factura o el mensaje de confirmación ya no obliga a tocar la lógica de procesamiento, y cada parte se puede probar por separado. |
 | OCP       |                        |                       |                    |
 | LSP       |                        |                       |                    |
 | ISP       |                        |                       |                    |
