@@ -20,6 +20,8 @@ public class SolidScenariosTest {
         invoiceScenarios();
         notificationScenarios();
         injectionScenarios();
+        repositoryScenarios("Memory repository", new MemoryOrderRepository());
+        repositoryScenarios("List repository", new ListOrderRepository());
         System.out.println("Passed: " + passed);
     }
 
@@ -89,6 +91,23 @@ public class SolidScenariosTest {
         Order order = new Order("D1", 10000, "REGULAR");
         service.processOrder(order, new CreditCardPayment());
         check("Service uses injected repository", repository.find("D1") == order);
+    }
+
+    // dip mismo flujo con cualquier repositorio
+    private static void repositoryScenarios(String label, OrderRepository repository) {
+        OrderService service = newService(repository);
+        Order regular = new Order("R1", 10000, "REGULAR");
+        Order premium = new Order("R2", 20000, "PREMIUM");
+        check(label + " immediate payment",
+                service.processOrder(regular, new CreditCardPayment()) == 9500);
+        check(label + " deferred payment",
+                service.processOrder(premium, new DeferredPayment()) == 0);
+        check(label + " stored regular order", service.findOrder("R1") == regular);
+        check(label + " stored deferred order", service.findOrder("R2") == premium);
+        check(label + " unknown order", service.findOrder("missing") == null);
+        Order replacement = new Order("R1", 30000, "VIP");
+        service.processOrder(replacement, new CreditCardPayment());
+        check(label + " replaces order with same id", service.findOrder("R1") == replacement);
     }
 
     // guarda el ultimo mensaje enviado

@@ -132,6 +132,14 @@ java -cp out SolidScenariosTest
 | Confirmation email message | ISP | El mensaje enviado es `Order confirmed: N1` |
 | Email notification implements only EmailSender | ISP | EmailNotification imprime `EMAIL: Order confirmed: N2` sin lanzar excepciones y solo implementa EmailSender |
 | Service uses injected repository | DIP | El pedido procesado queda guardado en el repositorio recibido desde el exterior |
+| Memory repository immediate payment y List repository immediate payment | DIP | Cobro de 9500 centavos con cada repositorio |
+| Memory repository deferred payment y List repository deferred payment | DIP | Cobro inmediato de 0 centavos con cada repositorio |
+| Memory repository stored regular order y List repository stored regular order | DIP | Pedido regular recuperable con cada repositorio |
+| Memory repository stored deferred order y List repository stored deferred order | DIP | Pedido diferido recuperable con cada repositorio |
+| Memory repository unknown order y List repository unknown order | DIP | Resultado nulo para un pedido inexistente con cada repositorio |
+| Memory repository replaces order with same id y List repository replaces order with same id | DIP | Guardar un pedido con un id existente lo reemplaza en ambos repositorios |
+
+El repositorio alternativo es `ListOrderRepository`. Los escenarios DIP ejecutan exactamente el mismo flujo de `OrderService` con `MemoryOrderRepository` y con `ListOrderRepository`, lo que demuestra la sustitución del repositorio sin modificar la lógica de procesamiento.
 
 Cada comprobación exitosa imprime `PASS` y al final aparece el total de comprobaciones superadas. Una comprobación fallida lanza `AssertionError` y detiene la ejecución.
 
