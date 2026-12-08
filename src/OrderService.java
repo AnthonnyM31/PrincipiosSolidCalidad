@@ -1,7 +1,8 @@
 // coordina el procesamiento de pedidos
 public class OrderService {
     private final MemoryOrderRepository repository = new MemoryOrderRepository();
-    private final DiscountCalculator discounts = new DiscountCalculator();
+    private final DiscountCalculator discounts =
+            new DiscountCalculator(DiscountPolicies.standard());
     private final InvoiceGenerator invoices = new InvoiceGenerator();
     private final OrderConfirmationNotifier notifier =
             new OrderConfirmationNotifier(new EmailNotification());

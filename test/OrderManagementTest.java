@@ -6,7 +6,7 @@ public class OrderManagementTest {
         System.out.println("PASS: " + name);
     }
     public static void main(String[] args) {
-        DiscountCalculator calculator = new DiscountCalculator();
+        DiscountCalculator calculator = new DiscountCalculator(DiscountPolicies.standard());
         Order regular = new Order("T1", 10000, "REGULAR");
         Order premium = new Order("T2", 20000, "PREMIUM");
         check("Regular discount", calculator.finalAmount(regular) == 9500);
