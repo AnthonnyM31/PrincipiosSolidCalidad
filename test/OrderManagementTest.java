@@ -12,7 +12,8 @@ public class OrderManagementTest {
         check("Regular discount", calculator.finalAmount(regular) == 9500);
         check("Premium discount", calculator.finalAmount(premium) == 18000);
         check("No discount", calculator.finalAmount(new Order("T3", 10000, "OTHER")) == 10000);
-        OrderService service = new OrderService();
+        OrderService service = new OrderService(new MemoryOrderRepository(), calculator,
+                new InvoiceGenerator(), new OrderConfirmationNotifier(new EmailNotification()));
         check("Immediate payment", service.processOrder(regular, new CreditCardPayment()) == 9500);
         check("Deferred payment", service.processOrder(premium, new DeferredPayment()) == 0);
         check("Stored regular order", service.findOrder("T1") == regular);

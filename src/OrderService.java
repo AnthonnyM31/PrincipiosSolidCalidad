@@ -1,12 +1,18 @@
 // coordina el procesamiento de pedidos
 public class OrderService {
-    private final MemoryOrderRepository repository = new MemoryOrderRepository();
-    private final DiscountCalculator discounts =
-            new DiscountCalculator(DiscountPolicies.standard());
-    private final InvoiceGenerator invoices = new InvoiceGenerator();
-    private final OrderConfirmationNotifier notifier =
-            new OrderConfirmationNotifier(new EmailNotification());
+    private final OrderRepository repository;
+    private final DiscountCalculator discounts;
+    private final InvoiceGenerator invoices;
+    private final OrderConfirmationNotifier notifier;
 
+    // dependencias recibidas desde el exterior
+    public OrderService(OrderRepository repository, DiscountCalculator discounts,
+                        InvoiceGenerator invoices, OrderConfirmationNotifier notifier) {
+        this.repository = repository;
+        this.discounts = discounts;
+        this.invoices = invoices;
+        this.notifier = notifier;
+    }
     public long processOrder(Order order, Payment payment) {
         long amount = discounts.finalAmount(order);
         long collected = payment.pay(amount);

@@ -6,11 +6,20 @@ public class SolidScenariosTest {
         passed++;
         System.out.println("PASS: " + name);
     }
+
+    // arma el servicio con repositorio dado
+    private static OrderService newService(OrderRepository repository) {
+        return new OrderService(repository,
+                new DiscountCalculator(DiscountPolicies.standard()),
+                new InvoiceGenerator(),
+                new OrderConfirmationNotifier(new EmailNotification()));
+    }
     public static void main(String[] args) {
         discountScenarios();
         paymentScenarios();
         invoiceScenarios();
         notificationScenarios();
+        injectionScenarios();
         System.out.println("Passed: " + passed);
     }
 
@@ -24,7 +33,7 @@ public class SolidScenariosTest {
                 calculator.finalAmount(new Order("V3", 20000, "PREMIUM")) == 18000);
         check("No discount unchanged",
                 calculator.finalAmount(new Order("V4", 10000, "OTHER")) == 10000);
-        OrderService service = new OrderService();
+        OrderService service = newService(new MemoryOrderRepository());
         check("VIP processed order",
                 service.processOrder(new Order("V5", 10000, "VIP"), new CreditCardPayment()) == 8000);
     }
@@ -43,7 +52,7 @@ public class SolidScenariosTest {
         check("Payment contract respected", contractRespected);
         check("Immediate payment collects full amount", new CreditCardPayment().pay(9500) == 9500);
         check("Deferred payment collects nothing now", new DeferredPayment().pay(18000) == 0);
-        OrderService service = new OrderService();
+        OrderService service = newService(new MemoryOrderRepository());
         check("Immediate payment through service",
                 service.processOrder(new Order("P1", 10000, "REGULAR"), new CreditCardPayment()) == 9500);
         check("Deferred payment through service",
@@ -71,6 +80,15 @@ public class SolidScenariosTest {
         Class<?>[] contracts = EmailNotification.class.getInterfaces();
         check("Email notification implements only EmailSender",
                 contracts.length == 1 && contracts[0] == EmailSender.class);
+    }
+
+    // dip servicio usa repositorio inyectado
+    private static void injectionScenarios() {
+        OrderRepository repository = new MemoryOrderRepository();
+        OrderService service = newService(repository);
+        Order order = new Order("D1", 10000, "REGULAR");
+        service.processOrder(order, new CreditCardPayment());
+        check("Service uses injected repository", repository.find("D1") == order);
     }
 
     // guarda el ultimo mensaje enviado
