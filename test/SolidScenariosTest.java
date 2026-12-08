@@ -10,6 +10,7 @@ public class SolidScenariosTest {
         discountScenarios();
         paymentScenarios();
         invoiceScenarios();
+        notificationScenarios();
         System.out.println("Passed: " + passed);
     }
 
@@ -58,5 +59,24 @@ public class SolidScenariosTest {
         check("Deferred invoice format",
                 invoices.generate(new Order("A02", 20000, "PREMIUM"), 18000, 0)
                         .equals("INVOICE A02 | total cents=18000 | collected cents=0"));
+    }
+
+    // isp correo solo con lo necesario
+    private static void notificationScenarios() {
+        CapturingEmailSender sender = new CapturingEmailSender();
+        new OrderConfirmationNotifier(sender).notifyConfirmation(new Order("N1", 10000, "REGULAR"));
+        check("Confirmation email message", "Order confirmed: N1".equals(sender.lastMessage));
+        EmailSender realSender = new EmailNotification();
+        new OrderConfirmationNotifier(realSender).notifyConfirmation(new Order("N2", 10000, "REGULAR"));
+        Class<?>[] contracts = EmailNotification.class.getInterfaces();
+        check("Email notification implements only EmailSender",
+                contracts.length == 1 && contracts[0] == EmailSender.class);
+    }
+
+    // guarda el ultimo mensaje enviado
+    private static class CapturingEmailSender implements EmailSender {
+        private String lastMessage;
+        @Override
+        public void sendEmail(String message) { lastMessage = message; }
     }
 }

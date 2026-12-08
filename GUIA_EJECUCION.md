@@ -129,6 +129,8 @@ java -cp out SolidScenariosTest
 | Deferred payment through service | LSP | OrderService cobra 0 centavos sin revisar el tipo de pago |
 | Immediate invoice format | SRP | `INVOICE A01 \| total cents=9500 \| collected cents=9500` |
 | Deferred invoice format | SRP | `INVOICE A02 \| total cents=18000 \| collected cents=0` |
+| Confirmation email message | ISP | El mensaje enviado es `Order confirmed: N1` |
+| Email notification implements only EmailSender | ISP | EmailNotification imprime `EMAIL: Order confirmed: N2` sin lanzar excepciones y solo implementa EmailSender |
 
 Cada comprobación exitosa imprime `PASS` y al final aparece el total de comprobaciones superadas. Una comprobación fallida lanza `AssertionError` y detiene la ejecución.
 
