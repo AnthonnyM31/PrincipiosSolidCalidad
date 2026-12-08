@@ -104,6 +104,27 @@ También se imprimen las facturas y notificaciones correspondientes a los pedido
 
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
 
+### 4.1. Escenarios adicionales SOLID
+
+Las comprobaciones nuevas están en `test/SolidScenariosTest.java`. Se mantienen separadas de las ocho pruebas originales para que `OrderManagementTest` siga mostrando `Passed: 8`.
+
+Después de compilar la aplicación, compila y ejecuta los escenarios:
+
+```sh
+javac -cp out -d out -sourcepath src test/SolidScenariosTest.java
+java -cp out SolidScenariosTest
+```
+
+| Escenario | Principio | Comportamiento esperado |
+|---|---|---|
+| VIP discount | OCP | 10000 centavos se convierten en 8000 |
+| Regular discount unchanged | OCP | Total de 9500 centavos |
+| Premium discount unchanged | OCP | Total de 18000 centavos |
+| No discount unchanged | OCP | Total de 10000 centavos |
+| VIP processed order | OCP | OrderService cobra 8000 centavos a un pedido VIP con pago inmediato |
+
+Cada comprobación exitosa imprime `PASS` y al final aparece el total de comprobaciones superadas. Una comprobación fallida lanza `AssertionError` y detiene la ejecución.
+
 ## 5. Configuración inicial de Git y GitHub
 
 Realiza esta configuración una sola vez, cuando el docente haya conformado los equipos y antes de comenzar SRP. El código original debe estar sin refactorizaciones y las ocho pruebas iniciales deben ser exitosas. Cada equipo utilizará un único repositorio durante las tres sesiones.

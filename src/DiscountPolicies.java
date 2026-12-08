@@ -9,6 +9,7 @@ public final class DiscountPolicies {
         List<DiscountPolicy> policies = new ArrayList<>();
         policies.add(new RegularDiscountPolicy());
         policies.add(new PremiumDiscountPolicy());
+        policies.add(new VipDiscountPolicy());
         return policies;
     }
 }
