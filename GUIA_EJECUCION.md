@@ -122,6 +122,13 @@ java -cp out SolidScenariosTest
 | Premium discount unchanged | OCP | Total de 18000 centavos |
 | No discount unchanged | OCP | Total de 10000 centavos |
 | VIP processed order | OCP | OrderService cobra 8000 centavos a un pedido VIP con pago inmediato |
+| Payment contract respected | LSP | Ambas modalidades retornan un valor entre 0 y el monto |
+| Immediate payment collects full amount | LSP | Cobro de 9500 centavos |
+| Deferred payment collects nothing now | LSP | Cobro inmediato de 0 centavos |
+| Immediate payment through service | LSP | OrderService cobra 9500 centavos sin revisar el tipo de pago |
+| Deferred payment through service | LSP | OrderService cobra 0 centavos sin revisar el tipo de pago |
+| Immediate invoice format | SRP | `INVOICE A01 \| total cents=9500 \| collected cents=9500` |
+| Deferred invoice format | SRP | `INVOICE A02 \| total cents=18000 \| collected cents=0` |
 
 Cada comprobación exitosa imprime `PASS` y al final aparece el total de comprobaciones superadas. Una comprobación fallida lanza `AssertionError` y detiene la ejecución.
 

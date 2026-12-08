@@ -1,4 +1,5 @@
-public abstract class Payment {
-    // Contract: for a positive amount, return the amount collected now, in full.
-    public abstract long pay(long amountCents);
+// contrato comun para toda modalidad
+public interface Payment {
+    // retorna lo cobrado ahora sin excepciones
+    long pay(long amountCents);
 }
