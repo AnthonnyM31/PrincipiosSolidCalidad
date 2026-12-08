@@ -3,12 +3,10 @@
 
 ## 1. Información del equipo
 
-- Grupo:
+- Grupo: 8
 - Integrantes:
-  - 
-  - 
-  - 
-  - 
+  - Anthonny Mosquera
+  - Sebastián Vallejo
 
 ## 2. Objetivo
 
